@@ -1,0 +1,54 @@
+{
+  "name": "unerror",
+  "version": "1.0.0",
+  "description": "Unified error handling library for JavaScript and TypeScript",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "unbuild",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "verify": "npx tsx scripts/verify.ts",
+    "examples": "npx tsx examples/run-all.ts",
+    "example": "npx tsx",
+    "prepublishOnly": "npm run build && npm test",
+    "toPublish": "npm publish --registry=https://registry.npmjs.org --access=public",
+    "release": "pnpm run build && pnpm run toPublish"
+  },
+  "keywords": [
+    "error",
+    "error-handling",
+    "typescript",
+    "serialization",
+    "error-chain"
+  ],
+  "author": "jl15988",
+  "license": "MIT",
+  "homepage": "https://gitee.com/jl15988/unerror",
+  "repository": {
+    "type": "git",
+    "url": "https://gitee.com/jl15988/unerror.git"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@vitest/coverage-v8": "^1.0.4",
+    "fast-check": "^3.15.0",
+    "typescript": "^5.3.0",
+    "unbuild": "^2.0.0",
+    "unconfig": "^0.3.11",
+    "vitest": "^1.2.0"
+  }
+}
