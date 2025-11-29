@@ -4,10 +4,11 @@ import {
   createError,
   createErrorClass,
   error,
+  unerror,
   VERSION,
   default as DefaultUnError
 } from '../src/index.js';
-import type { SerializedError, FormatOptions, StackFrame } from '../src/index.js';
+import type { SerializedError, FormatOptions, StackFrame } from '../src';
 
 describe('index.ts - 模块导出', () => {
   describe('UnError 类导出', () => {
@@ -105,6 +106,33 @@ describe('index.ts - 模块导出', () => {
       });
     });
 
+    describe('unerror', () => {
+      it('应该导出 unerror 函数', () => {
+        expect(unerror).toBeDefined();
+        expect(typeof unerror).toBe('function');
+      });
+
+      it('应该能够创建错误实例', () => {
+        const err = unerror('Test error');
+        expect(err).toBeInstanceOf(UnError);
+        expect(err.message).toBe('Test error');
+      });
+
+      it('应该支持因果错误', () => {
+        const cause = new Error('Original error');
+        const err = unerror('Test error', cause);
+        expect(err.cause).toBe(cause);
+      });
+
+      it('error 和 createError 应该功能相同', () => {
+        const err1 = unerror('Test');
+        const err2 = createError('Test');
+        expect(err1).toBeInstanceOf(UnError);
+        expect(err2).toBeInstanceOf(UnError);
+        expect(err1.message).toBe(err2.message);
+      });
+    });
+
     describe('createErrorClass', () => {
       it('应该导出 createErrorClass 函数', () => {
         expect(createErrorClass).toBeDefined();
@@ -147,6 +175,9 @@ describe('index.ts - 模块导出', () => {
       });
     });
   });
+
+  // describe('自定义错误类', () => {
+  // });
 
   describe('类型导出', () => {
     it('应该能够使用 SerializedError 类型', () => {

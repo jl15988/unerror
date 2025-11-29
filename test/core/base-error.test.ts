@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { UnError } from '../../src/core/base-error.js';
+import { UnError } from '../../src';
 
 describe('UnError', () => {
   describe('构造函数', () => {

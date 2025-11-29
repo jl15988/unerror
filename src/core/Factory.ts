@@ -1,4 +1,4 @@
-import {UnError} from './base-error.js';
+import {UnError} from './BaseError';
 
 /**
  * 创建自定义错误类的工厂函数
@@ -44,7 +44,7 @@ import {UnError} from './base-error.js';
  * }
  *
  * // 使用自定义错误类
- * const error = new ValidationError('Invalid email format');
+ * const error = new ValidationError(email, 'Invalid email format');
  * console.log(error.field); // 'email'
  *
  * // 序列化包含自定义属性
@@ -98,6 +98,7 @@ export function createError(message?: string, cause?: Error | UnError, captureSt
  *
  * 这是 createError 的别名，提供更短的函数名。
  *
+ * @deprecated
  * @param message - 错误消息
  * @param cause - 因果错误，用于构建错误链
  * @param captureStackTrace - 控制是否捕获堆栈跟踪（默认为 true）
@@ -113,5 +114,28 @@ export function createError(message?: string, cause?: Error | UnError, captureSt
  * ```
  */
 export function error(message?: string, cause?: Error | UnError, captureStackTrace?: boolean): UnError {
+  return createError(message, cause, captureStackTrace);
+}
+
+/**
+ * 最简洁的错误创建函数
+ *
+ * 这是 createError 的别名，提供更短的函数名。
+ *
+ * @param message - 错误消息
+ * @param cause - 因果错误，用于构建错误链
+ * @param captureStackTrace - 控制是否捕获堆栈跟踪（默认为 true）
+ * @returns UnError 实例
+ *
+ * @example
+ * ```typescript
+ * import { unerror } from 'unerror';
+ *
+ * throw unerror('User not found');
+ *
+ * throw unerror('Request failed', originalError);
+ * ```
+ */
+export function unerror(message?: string, cause?: Error | UnError, captureStackTrace?: boolean): UnError {
   return createError(message, cause, captureStackTrace);
 }

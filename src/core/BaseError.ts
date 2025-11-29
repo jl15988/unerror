@@ -1,31 +1,24 @@
-import type {FormatOptions, SerializedError, StackFrame} from './types.js';
+import type {FormatOptions, SerializedError, StackFrame} from './types';
+import {UnErrorSerializeUtil} from "../utils/UnErrorSerializeUtil";
+import {UnErrorStackUtil} from "../utils/UnErrorStackUtil";
 
 /**
- * UnError - 统一错误处理类
+ * UnError
  *
- * 这是 unerror 库的核心类，提供了统一的错误处理机制。
- * 继承自标准 Error 类，添加了错误代码、元数据、错误链等功能。
+ * 这是 UnError 库的核心类，继承自标准 Error 类，提供了统一的错误处理机制。
  *
  * @extends Error
  *
  * @example
  * ```typescript
- * // 基本用法
- * const error = new UnError({
- *   message: 'User not found',
- *   code: 'USER_NOT_FOUND',
- *   metadata: { userId: '12345' }
- * });
+ * // Basic Usage
+ * const error = new UnError(User not found');
  *
- * // 带错误链
+ * // Error chain
  * try {
- *   // 某些操作
+ *   // Some operations...
  * } catch (err) {
- *   throw new UnError({
- *     message: 'Failed to fetch user',
- *     code: 'FETCH_FAILED',
- *     cause: err
- *   });
+ *   throw new UnError('Failed to fetch user', err);
  * }
  * ```
  */
@@ -91,10 +84,7 @@ export class UnError extends Error {
    *
    * @example
    * ```typescript
-   * const error = new UnError({
-   *   message: 'User not found',
-   *   code: 'USER_NOT_FOUND'
-   * });
+   * const error = new UnError('User not found');
    *
    * const serialized = error.toJSON();
    * const json = JSON.stringify(serialized);
@@ -114,38 +104,7 @@ export class UnError extends Error {
 
     // 递归序列化因果错误（如果存在）
     if (this.cause !== undefined) {
-      serialized.cause = this.serializeCause(this.cause);
-    }
-
-    return serialized;
-  }
-
-  /**
-   * 序列化因果错误
-   *
-   * @param cause - 因果错误
-   * @returns 序列化后的错误对象
-   */
-  private serializeCause(cause: Error | UnError): SerializedError {
-    // 如果是 UnError 实例，使用其 toJSON 方法
-    if (cause instanceof UnError) {
-      return cause.toJSON();
-    }
-
-    // 否则手动构建序列化对象
-    const serialized: SerializedError = {
-      name: cause.name || 'Error',
-      message: cause.message || '',
-      timestamp: Date.now()
-    };
-
-    if (cause.stack !== undefined) {
-      serialized.stack = cause.stack;
-    }
-
-    // 检查是否有 cause 属性（ES2022 Error cause）
-    if ('cause' in cause && cause.cause !== undefined) {
-      serialized.cause = this.serializeCause(cause.cause as Error);
+      serialized.cause = UnErrorSerializeUtil.serializeCause(this.cause);
     }
 
     return serialized;
@@ -247,7 +206,7 @@ export class UnError extends Error {
    *
    * @param data - 序列化的错误数据
    * @returns UnError 实例
-   * @throws {Error} 如果数据格式无效
+   * @throws {UnError} 如果数据格式无效
    *
    * @example
    * ```typescript
@@ -259,7 +218,7 @@ export class UnError extends Error {
   static fromJSON(data: SerializedError): UnError {
     // 验证必需字段
     if (!data.message) {
-      throw new Error('Invalid serialized error: missing required fields (message, code)');
+      throw new UnError('Invalid serialized error: missing required fields (message, code)');
     }
 
     // 递归反序列化因果错误
@@ -291,8 +250,6 @@ export class UnError extends Error {
 
   /**
    * 检查值是否为 UnError 实例
-   *
-   * 类型守卫函数，用于类型检查。
    *
    * @param error - 要检查的值
    * @returns 是否为 UnError 实例
@@ -328,8 +285,6 @@ export class UnError extends Error {
 
   /**
    * 克隆错误实例
-   *
-   * 创建当前错误的副本。
    *
    * @returns 新的 UnError 实例
    *
@@ -423,56 +378,7 @@ export class UnError extends Error {
    * ```
    */
   parseStack(): StackFrame[] {
-    return this.parseStackFromString(this.stack);
+    return UnErrorStackUtil.parseStackFromString(this.stack);
   }
 
-  /**
-   * 从字符串解析堆栈跟踪
-   *
-   * @param stack - 堆栈跟踪字符串
-   * @returns 堆栈帧数组
-   */
-  private parseStackFromString(stack: string | undefined): StackFrame[] {
-    if (!stack) {
-      return [];
-    }
-
-    const lines = stack.split('\n');
-    const frames: StackFrame[] = [];
-
-    for (let i = 1; i < lines.length; i++) {
-      const line = lines[i]?.trim();
-      if (!line) continue;
-
-      const frame = this.parseStackFrame(line);
-      if (frame) {
-        frames.push(frame);
-      }
-    }
-
-    return frames;
-  }
-
-  /**
-   * 解析单个堆栈帧
-   *
-   * @param line - 堆栈帧字符串
-   * @returns 解析后的堆栈帧信息
-   */
-  private parseStackFrame(line: string): StackFrame | null {
-    const nodeMatch = line.match(/at\s+(?:(.+?)\s+\()?(.+?):(\d+):(\d+)\)?/);
-    if (nodeMatch) {
-      return {
-        functionName: nodeMatch[1]?.trim(),
-        fileName: nodeMatch[2]?.trim(),
-        lineNumber: parseInt(nodeMatch[3]!, 10),
-        columnNumber: parseInt(nodeMatch[4]!, 10),
-        raw: line
-      };
-    }
-
-    return {
-      raw: line
-    };
-  }
 }
