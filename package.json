@@ -1,6 +1,6 @@
 {
   "name": "unerror",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Unified error handling library for JavaScript and TypeScript",
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
