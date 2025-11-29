@@ -1,21 +1,21 @@
 # unerror
 
-> 统一错误处理库，为 JavaScript 和 TypeScript 项目提供一致的错误管理机制
+> Unified error handling library providing consistent error management for JavaScript and TypeScript projects
 
 [![npm version](https://img.shields.io/npm/v/unerror.svg)](https://www.npmjs.com/package/unerror)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-## 特性
+## Features
 
-- 🎯 **类型安全** - 完整的 TypeScript 类型支持
-- 🔗 **错误链追踪** - 追踪错误的因果关系
-- 📦 **可序列化** - 支持 JSON 序列化和反序列化
-- 🎨 **格式化输出** - 人类可读的错误描述
-- 🔧 **简洁 API** - 简单易用的接口设计
-- 🌐 **跨平台** - 支持 Node.js 和浏览器
-- 📝 **完整注释** - 详细的 JSDoc 文档
+- 🎯 **Type Safe** - Full TypeScript type support
+- 🔗 **Error Chain Tracking** - Track causal relationships between errors
+- 📦 **Serializable** - Support for JSON serialization and deserialization
+- 🎨 **Formatted Output** - Human-readable error descriptions
+- 🔧 **Simple API** - Easy-to-use interface design
+- 🌐 **Cross-platform** - Support for Node.js and browsers
+- 📝 **Complete Documentation** - Detailed JSDoc documentation
 
-## 安装
+## Installation
 
 ```bash
 npm install unerror
@@ -29,84 +29,84 @@ yarn add unerror
 pnpm add unerror
 ```
 
-## 快速开始
+## Quick Start
 
-### 基本用法
+### Basic Usage
 
 ```typescript
 import { UnError } from 'unerror';
 
-// 创建简单错误
+// Create a simple error
 const error = new UnError('User not found');
 
-// 带因果错误
+// With causal error
 try {
-  // 某些数据库操作
+  // Some database operation
   throw new Error('Connection timeout');
 } catch (err) {
   throw new UnError('Failed to fetch user', err);
 }
 ```
 
-### 错误链
+### Error Chain
 
 ```typescript
-// 构建错误链
+// Build error chain
 const dbError = new Error('Connection failed');
 const serviceError = new UnError('Database query failed', dbError);
 const apiError = new UnError('API request failed', serviceError);
 
-// 获取完整错误链
+// Get complete error chain
 const chain = apiError.getErrorChain();
 console.log(`Error chain depth: ${chain.length}`); // 3
 
-// 遍历错误链
+// Iterate through error chain
 chain.forEach((err, index) => {
   console.log(`[${index}] ${err.message}`);
 });
 ```
 
-### 序列化和反序列化
+### Serialization and Deserialization
 
 ```typescript
-// 序列化错误
+// Serialize error
 const error = new UnError('Operation failed');
 const json = JSON.stringify(error.toJSON());
 
-// 通过网络传输或存储到文件...
+// Transfer over network or save to file...
 
-// 反序列化
+// Deserialize
 const data = JSON.parse(json);
 const restored = UnError.fromJSON(data);
 
 console.log(restored.message); // 'Operation failed'
-console.log(restored.timestamp); // 原始时间戳
+console.log(restored.timestamp); // Original timestamp
 ```
 
-### 格式化输出
+### Formatted Output
 
 ```typescript
 const error = new UnError('User not found');
 
-// 基本格式化
+// Basic formatting
 console.log(error.format());
-// 输出:
+// Output:
 // UnError: User not found
 //   Stack:
 //     at ...
 
-// 自定义格式选项
+// Custom format options
 console.log(error.format({
   includeStack: true,
   includeCause: true,
   indent: 4
 }));
 
-// 格式化整个错误链
+// Format entire error chain
 const cause = new Error('Database error');
 const error2 = new UnError('Query failed', cause);
 console.log(error2.formatChain());
-// 输出:
+// Output:
 // UnError: Query failed
 //   Stack:
 //     at ...
@@ -115,48 +115,48 @@ console.log(error2.formatChain());
 //         at ...
 ```
 
-## API 文档
+## API Documentation
 
-### UnError 类
+### UnError Class
 
-#### 构造函数
+#### Constructor
 
 ```typescript
 new UnError(message?: string, cause?: Error | UnError, captureStackTrace?: boolean)
 ```
 
-**参数：**
+**Parameters:**
 
-- `message` - 错误消息（可选）
-- `cause` - 因果错误，用于构建错误链（可选）
-- `captureStackTrace` - 是否捕获堆栈跟踪（默认 true）
+- `message` - Error message (optional)
+- `cause` - Causal error for building error chains (optional)
+- `captureStackTrace` - Whether to capture stack trace (default true)
 
-**示例：**
+**Examples:**
 
 ```typescript
-// 简单错误
+// Simple error
 const error1 = new UnError('Something went wrong');
 
-// 带因果错误
+// With causal error
 const error2 = new UnError('Operation failed', originalError);
 
-// 禁用堆栈捕获
+// Disable stack capture
 const error3 = new UnError('Error', undefined, false);
 ```
 
-#### 属性
+#### Properties
 
-- `message: string` - 错误消息
-- `name: string` - 错误名称（默认 'UnError'）
-- `cause?: Error | UnError` - 因果错误
-- `timestamp: number` - 创建时间戳（毫秒）
-- `stack?: string` - 堆栈跟踪
+- `message: string` - Error message
+- `name: string` - Error name (default 'UnError')
+- `cause?: Error | UnError` - Causal error
+- `timestamp: number` - Creation timestamp (milliseconds)
+- `stack?: string` - Stack trace
 
-#### 实例方法
+#### Instance Methods
 
 ##### `toJSON(): SerializedError`
 
-将错误序列化为 JSON 兼容对象。
+Serialize the error to a JSON-compatible object.
 
 ```typescript
 const serialized = error.toJSON();
@@ -165,7 +165,7 @@ const json = JSON.stringify(serialized);
 
 ##### `getErrorChain(): Array<Error | UnError>`
 
-获取完整的错误链，从当前错误到根本原因。
+Get the complete error chain from the current error to the root cause.
 
 ```typescript
 const chain = error.getErrorChain();
@@ -176,7 +176,7 @@ chain.forEach((err, index) => {
 
 ##### `format(options?: FormatOptions): string`
 
-格式化错误为人类可读的字符串。
+Format the error as a human-readable string.
 
 ```typescript
 const formatted = error.format({
@@ -187,16 +187,16 @@ const formatted = error.format({
 console.log(formatted);
 ```
 
-**FormatOptions：**
+**FormatOptions:**
 
-- `includeStack?: boolean` - 是否包含堆栈跟踪（默认 true）
-- `includeCause?: boolean` - 是否包含因果错误（默认 true）
-- `indent?: number` - 缩进空格数（默认 2）
-- `colors?: boolean` - 是否使用颜色（默认 false）
+- `includeStack?: boolean` - Whether to include stack trace (default true)
+- `includeCause?: boolean` - Whether to include causal error (default true)
+- `indent?: number` - Number of spaces for indentation (default 2)
+- `colors?: boolean` - Whether to use colors (default false)
 
 ##### `formatChain(options?: FormatOptions): string`
 
-格式化整个错误链为字符串。
+Format the entire error chain as a string.
 
 ```typescript
 const formatted = error.formatChain({
@@ -208,7 +208,7 @@ console.log(formatted);
 
 ##### `withCause(cause: Error | UnError): UnError`
 
-创建一个新的错误实例，包含指定的因果错误。
+Create a new error instance with the specified causal error.
 
 ```typescript
 const error = new UnError('Operation failed');
@@ -217,7 +217,7 @@ const wrapped = error.withCause(originalError);
 
 ##### `clone(): UnError`
 
-克隆当前错误实例。
+Clone the current error instance.
 
 ```typescript
 const error = new UnError('Test error');
@@ -226,7 +226,7 @@ const cloned = error.clone();
 
 ##### `parseStack(): StackFrame[]`
 
-解析堆栈跟踪为结构化的堆栈帧数组。
+Parse the stack trace into a structured array of stack frames.
 
 ```typescript
 const frames = error.parseStack();
@@ -235,7 +235,7 @@ frames.forEach(frame => {
 });
 ```
 
-**StackFrame 接口：**
+**StackFrame Interface:**
 
 ```typescript
 interface StackFrame {
@@ -247,11 +247,11 @@ interface StackFrame {
 }
 ```
 
-#### 静态方法
+#### Static Methods
 
 ##### `UnError.fromJSON(data: SerializedError): UnError`
 
-从序列化数据创建错误实例。
+Create an error instance from serialized data.
 
 ```typescript
 const data = JSON.parse(json);
@@ -260,7 +260,7 @@ const error = UnError.fromJSON(data);
 
 ##### `UnError.isUnError(error: unknown): error is UnError`
 
-类型守卫，检查值是否为 UnError 实例。
+Type guard to check if a value is a UnError instance.
 
 ```typescript
 if (UnError.isUnError(error)) {
@@ -269,9 +269,9 @@ if (UnError.isUnError(error)) {
 }
 ```
 
-## 使用场景
+## Use Cases
 
-### 1. API 错误处理
+### 1. API Error Handling
 
 ```typescript
 import { UnError } from 'unerror';
@@ -288,7 +288,7 @@ async function fetchUser(userId: string) {
   }
 }
 
-// 使用
+// Usage
 try {
   const user = await fetchUser('123');
 } catch (err) {
@@ -298,46 +298,46 @@ try {
 }
 ```
 
-### 2. 分布式系统错误传递
+### 2. Distributed System Error Propagation
 
 ```typescript
-// 服务 A
+// Service A
 const error = new UnError('Database query failed');
 
-// 序列化并通过网络发送
+// Serialize and send over network
 const json = JSON.stringify(error.toJSON());
 await sendToServiceB(json);
 
-// 服务 B
+// Service B
 const data = JSON.parse(receivedJson);
 const error = UnError.fromJSON(data);
 
-// 添加更多上下文
+// Add more context
 throw new UnError('Service A operation failed', error);
 ```
 
-### 3. 日志记录
+### 3. Logging
 
 ```typescript
 import { UnError } from 'unerror';
 
 try {
-  // 某些操作
+  // Some operation
   throw new Error('Something went wrong');
 } catch (err) {
   const error = new UnError('Operation failed', err as Error);
   
-  // 记录格式化的错误链
+  // Log formatted error chain
   logger.error(error.formatChain({
     includeStack: true
   }));
   
-  // 或记录 JSON 格式
+  // Or log JSON format
   logger.error(JSON.stringify(error.toJSON(), null, 2));
 }
 ```
 
-### 4. 错误链分析
+### 4. Error Chain Analysis
 
 ```typescript
 function analyzeError(error: Error | UnError) {
@@ -349,7 +349,7 @@ function analyzeError(error: Error | UnError) {
   const chain = error.getErrorChain();
   console.log(`Error chain depth: ${chain.length}`);
   
-  // 查找特定类型的错误
+  // Find specific type of error
   const dbError = chain.find(err => 
     err.message.includes('database') || 
     err.message.includes('connection')
@@ -359,7 +359,7 @@ function analyzeError(error: Error | UnError) {
     console.log('Found database error:', dbError.message);
   }
   
-  // 解析堆栈
+  // Parse stack
   const frames = error.parseStack();
   if (frames.length > 0) {
     const topFrame = frames[0];
@@ -368,9 +368,9 @@ function analyzeError(error: Error | UnError) {
 }
 ```
 
-## TypeScript 支持
+## TypeScript Support
 
-unerror 使用 TypeScript 编写，提供完整的类型定义：
+unerror is written in TypeScript and provides complete type definitions:
 
 ```typescript
 import type {
@@ -380,49 +380,49 @@ import type {
   StackFrame
 } from 'unerror';
 
-// 类型安全的错误处理
+// Type-safe error handling
 function handleError(error: unknown): void {
   if (UnError.isUnError(error)) {
-    // TypeScript 知道这里 error 是 UnError 类型
+    // TypeScript knows error is UnError type here
     console.log(error.timestamp);
     console.log(error.formatChain());
   }
 }
 ```
 
-## 工厂函数
+## Factory Functions
 
-库还提供了工厂函数用于快速创建错误（需要从 factory 模块导入）：
+The library also provides factory functions for quick error creation (import from factory module):
 
 ```typescript
 import { createError, createErrorClass } from 'unerror';
 
-// 快速创建错误
+// Quickly create error
 const error = createError('Operation failed');
 
-// 创建自定义错误类
+// Create custom error class
 const DatabaseError = createErrorClass('DatabaseError');
 const dbError = new DatabaseError('Connection failed');
 console.log(dbError.name); // 'DatabaseError'
 ```
 
-## 兼容性
+## Compatibility
 
 - **Node.js**: >= 16.0.0
 - **TypeScript**: >= 4.5.0
-- **浏览器**: 支持 ES2020 的现代浏览器
-- **模块系统**: ESM 和 CommonJS
+- **Browsers**: Modern browsers supporting ES2020
+- **Module Systems**: ESM and CommonJS
 
 
-## 运行示例
+## Running Examples
 
-项目包含了多个可运行的示例，展示各种使用场景：
+The project includes multiple runnable examples demonstrating various use cases:
 
 ```bash
-# 运行所有示例
+# Run all examples
 npm run examples
 
-# 运行单个示例
+# Run individual example
 npm run example examples/01-basic-usage.ts
 npm run example examples/02-error-chain.ts
 npm run example examples/03-serialization.ts
@@ -432,21 +432,21 @@ npm run example examples/06-real-world.ts
 npm run example examples/07-custom-error-classes.ts
 ```
 
-示例包括：
-- **01-basic-usage.ts** - 基本用法
-- **02-error-chain.ts** - 错误链操作
-- **03-serialization.ts** - 序列化和反序列化
-- **04-formatting.ts** - 格式化输出
-- **05-stack-parsing.ts** - 堆栈跟踪解析
-- **06-real-world.ts** - 真实场景应用
-- **07-custom-error-classes.ts** - 自定义错误类
+Examples include:
+- **01-basic-usage.ts** - Basic usage
+- **02-error-chain.ts** - Error chain operations
+- **03-serialization.ts** - Serialization and deserialization
+- **04-formatting.ts** - Formatted output
+- **05-stack-parsing.ts** - Stack trace parsing
+- **06-real-world.ts** - Real-world scenarios
+- **07-custom-error-classes.ts** - Custom error classes
 
-查看 [examples/README.md](./examples/README.md) 了解更多详情。
+See [examples/README.md](./examples/README.md) for more details.
 
-## 许可证
+## License
 
 MIT
 
-## 贡献
+## Contributing
 
-欢迎贡献！请随时提交 issue 或 pull request。
+Contributions are welcome! Feel free to submit issues or pull requests.

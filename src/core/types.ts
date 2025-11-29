@@ -1,13 +1,13 @@
 /**
- * 序列化后的错误对象
+ * Serialized error object
  *
- * 表示错误对象序列化为 JSON 后的结构。
+ * Represents the structure of an error object after serialization to JSON.
  *
- * @property name - 错误类名称
- * @property message - 错误消息
- * @property stack - 可选的堆栈跟踪信息
- * @property cause - 可选的因果错误（递归结构）
- * @property timestamp - 错误创建时的时间戳（毫秒）
+ * @property name - Error class name
+ * @property message - Error message
+ * @property stack - Optional stack trace information
+ * @property cause - Optional causal error (recursive structure)
+ * @property timestamp - Timestamp when the error was created (milliseconds)
  *
  * @example
  * ```typescript
@@ -28,14 +28,14 @@ export interface SerializedError {
 }
 
 /**
- * 格式化选项
+ * Formatting options
  *
- * 用于控制错误格式化输出的选项。
+ * Options for controlling error formatting output.
  *
- * @property includeStack - 是否包含堆栈跟踪（默认为 true）
- * @property includeCause - 是否包含因果错误（默认为 true）
- * @property indent - 缩进空格数（默认为 2）
- * @property colors - 是否使用颜色（默认为 false）
+ * @property includeStack - Whether to include stack trace (default is true)
+ * @property includeCause - Whether to include causal error (default is true)
+ * @property indent - Number of spaces for indentation (default is 2)
+ * @property colors - Whether to use colors (default is false)
  *
  * @example
  * ```typescript
@@ -55,13 +55,13 @@ export interface FormatOptions {
 }
 
 /**
- * 堆栈帧信息
+ * Stack frame information
  *
- * @property functionName 函数
- * @property fileName 文件
- * @property lineNumber 行号
- * @property columnNumber 列号
- * @property raw 原始错误
+ * @property functionName Function name
+ * @property fileName File name
+ * @property lineNumber Line number
+ * @property columnNumber Column number
+ * @property raw Raw error
  */
 export interface StackFrame {
   functionName?: string;

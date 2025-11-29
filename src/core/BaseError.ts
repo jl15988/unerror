@@ -5,7 +5,7 @@ import {UnErrorStackUtil} from "../utils/UnErrorStackUtil";
 /**
  * UnError
  *
- * 这是 UnError 库的核心类，继承自标准 Error 类，提供了统一的错误处理机制。
+ * The core class of the UnError library, extends the standard Error class and provides a unified error handling mechanism.
  *
  * @extends Error
  *
@@ -25,21 +25,21 @@ import {UnErrorStackUtil} from "../utils/UnErrorStackUtil";
 export class UnError extends Error {
 
   /**
-   * 因果错误，用于构建错误链
+   * Causal error, used to build error chains
    */
   public readonly cause?: Error | UnError;
 
   /**
-   * 错误创建时的时间戳（毫秒）
+   * Timestamp when the error was created (milliseconds)
    */
   public readonly timestamp: number;
 
   /**
-   * 创建 UnError 实例
+   * Create a UnError instance
    *
-   * @param message - 错误消息
-   * @param cause - 因果错误，用于构建错误链
-   * @param captureStackTrace - 控制是否捕获堆栈跟踪（默认为 true）
+   * @param message - Error message
+   * @param cause - Causal error, used to build error chains
+   * @param captureStackTrace - Controls whether to capture stack trace (default is true)
    *
    * @example
    * ```typescript
@@ -75,12 +75,12 @@ export class UnError extends Error {
   }
 
   /**
-   * 序列化错误对象为 JSON 兼容的普通对象
+   * Serialize the error object to a JSON-compatible plain object
    *
-   * 将错误对象转换为可以通过 JSON.stringify 序列化的格式。
-   * 包含错误的所有信息，包括错误链。
+   * Converts the error object to a format that can be serialized via JSON.stringify.
+   * Contains all information about the error, including the error chain.
    *
-   * @returns 序列化后的错误对象
+   * @returns Serialized error object
    *
    * @example
    * ```typescript
@@ -111,11 +111,11 @@ export class UnError extends Error {
   }
 
   /**
-   * 获取完整的错误链
+   * Get the complete error chain
    *
-   * 返回从当前错误到根本原因的所有错误的数组。
+   * Returns an array of all errors from the current error to the root cause.
    *
-   * @returns 错误链数组，第一个元素是当前错误，最后一个是根本原因
+   * @returns Error chain array, the first element is the current error, the last is the root cause
    *
    * @example
    * ```typescript
@@ -145,12 +145,12 @@ export class UnError extends Error {
   }
 
   /**
-   * 格式化错误输出
+   * Format error output
    *
-   * 生成人类可读的错误描述字符串。
+   * Generates a human-readable error description string.
    *
-   * @param options - 格式化选项
-   * @returns 格式化后的错误字符串
+   * @param options - Formatting options
+   * @returns Formatted error string
    *
    * @example
    * ```typescript
@@ -200,13 +200,13 @@ export class UnError extends Error {
   }
 
   /**
-   * 从序列化数据创建 UnError 实例
+   * Create a UnError instance from serialized data
    *
-   * 静态方法，用于反序列化错误对象。
+   * Static method for deserializing error objects.
    *
-   * @param data - 序列化的错误数据
-   * @returns UnError 实例
-   * @throws {UnError} 如果数据格式无效
+   * @param data - Serialized error data
+   * @returns UnError instance
+   * @throws {UnError} If the data format is invalid
    *
    * @example
    * ```typescript
@@ -249,10 +249,10 @@ export class UnError extends Error {
   }
 
   /**
-   * 检查值是否为 UnError 实例
+   * Check if a value is a UnError instance
    *
-   * @param error - 要检查的值
-   * @returns 是否为 UnError 实例
+   * @param error - The value to check
+   * @returns Whether it is a UnError instance
    *
    * @example
    * ```typescript
@@ -266,12 +266,12 @@ export class UnError extends Error {
   }
 
   /**
-   * 设置因果错误
+   * Set the causal error
    *
-   * 创建一个新的错误实例，包含指定的因果错误。
+   * Creates a new error instance containing the specified causal error.
    *
-   * @param cause - 因果错误
-   * @returns 新的 UnError 实例
+   * @param cause - Causal error
+   * @returns New UnError instance
    *
    * @example
    * ```typescript
@@ -284,9 +284,9 @@ export class UnError extends Error {
   }
 
   /**
-   * 克隆错误实例
+   * Clone the error instance
    *
-   * @returns 新的 UnError 实例
+   * @returns New UnError instance
    *
    * @example
    * ```typescript
@@ -299,12 +299,12 @@ export class UnError extends Error {
   }
 
   /**
-   * 格式化错误链
+   * Format the error chain
    *
-   * 生成包含完整错误链的格式化字符串。
+   * Generates a formatted string containing the complete error chain.
    *
-   * @param options - 格式化选项
-   * @returns 格式化后的错误链字符串
+   * @param options - Formatting options
+   * @returns Formatted error chain string
    *
    * @example
    * ```typescript
@@ -363,11 +363,11 @@ export class UnError extends Error {
   }
 
   /**
-   * 解析堆栈跟踪
+   * Parse the stack trace
    *
-   * 将当前错误的堆栈跟踪解析为结构化的堆栈帧数组。
+   * Parses the current error's stack trace into a structured array of stack frames.
    *
-   * @returns 堆栈帧数组
+   * @returns Stack frame array
    *
    * @example
    * ```typescript

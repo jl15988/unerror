@@ -2,15 +2,15 @@ import {UnError} from "../core/BaseError";
 import {SerializedError} from "../core/types";
 
 /**
- * UnError 序列化工具
+ * UnError serialization utility
  */
 export class UnErrorSerializeUtil {
 
   /**
-   * 序列化因果错误
+   * Serialize causal error
    *
-   * @param cause - 因果错误
-   * @returns 序列化后的错误对象
+   * @param cause - Causal error
+   * @returns Serialized error object
    */
   public static serializeCause(cause: Error | UnError): SerializedError {
     // 如果是 UnError 实例，使用其 toJSON 方法

@@ -1,20 +1,20 @@
 import {UnError} from './BaseError';
 
 /**
- * 创建自定义错误类的工厂函数
+ * Factory function for creating custom error classes
  *
- * 生成一个继承自 UnError 的新错误类，具有指定的名称。
- * 自定义错误类保留所有 UnError 的功能，同时可以添加额外的属性和方法。
+ * Generates a new error class that inherits from UnError with the specified name.
+ * Custom error classes retain all UnError functionality while allowing additional properties and methods.
  *
- * @param name - 自定义错误类的名称
- * @returns 新的错误类构造函数
+ * @param name - Name of the custom error class
+ * @returns New error class constructor
  *
  * @example
  * ```typescript
- * // 创建自定义错误类
+ * // Create custom error class
  * const DatabaseError = createErrorClass('DatabaseError');
  *
- * // 使用自定义错误类
+ * // Use custom error class
  * const error = new DatabaseError('Connection failed');
  *
  * console.log(error.name); // 'DatabaseError'
@@ -24,7 +24,7 @@ import {UnError} from './BaseError';
  *
  * @example
  * ```typescript
- * // 手动扩展 UnError 以添加自定义属性
+ * // Manually extend UnError to add custom properties
  * class ValidationError extends UnError {
  *   public readonly field: string;
  *
@@ -43,18 +43,18 @@ import {UnError} from './BaseError';
  *   }
  * }
  *
- * // 使用自定义错误类
+ * // Use custom error class
  * const error = new ValidationError(email, 'Invalid email format');
  * console.log(error.field); // 'email'
  *
- * // 序列化包含自定义属性
+ * // Serialization includes custom properties
  * const serialized = error.toJSON();
  * console.log(serialized.field); // 'email'
  * ```
  */
 export function createErrorClass(name: string): typeof UnError {
   /**
-   * 动态创建的自定义错误类
+   * Dynamically created custom error class
    */
   class CustomError extends UnError {
     constructor(message?: string, cause?: Error | UnError, captureStackTrace?: boolean) {
@@ -75,12 +75,12 @@ export function createErrorClass(name: string): typeof UnError {
 }
 
 /**
- * 便捷函数：创建错误实例
+ * Convenience function: create error instance
  *
- * @param message - 错误消息
- * @param cause - 因果错误，用于构建错误链
- * @param captureStackTrace - 控制是否捕获堆栈跟踪（默认为 true）
- * @returns UnError 实例
+ * @param message - Error message
+ * @param cause - Causal error, used to build error chains
+ * @param captureStackTrace - Controls whether to capture stack trace (default is true)
+ * @returns UnError instance
  *
  * @example
  * ```typescript
@@ -94,15 +94,15 @@ export function createError(message?: string, cause?: Error | UnError, captureSt
 }
 
 /**
- * 最简洁的错误创建函数
+ * Most concise error creation function
  *
- * 这是 createError 的别名，提供更短的函数名。
+ * This is an alias for createError, providing a shorter function name.
  *
  * @deprecated
- * @param message - 错误消息
- * @param cause - 因果错误，用于构建错误链
- * @param captureStackTrace - 控制是否捕获堆栈跟踪（默认为 true）
- * @returns UnError 实例
+ * @param message - Error message
+ * @param cause - Causal error, used to build error chains
+ * @param captureStackTrace - Controls whether to capture stack trace (default is true)
+ * @returns UnError instance
  *
  * @example
  * ```typescript
@@ -118,14 +118,14 @@ export function error(message?: string, cause?: Error | UnError, captureStackTra
 }
 
 /**
- * 最简洁的错误创建函数
+ * Most concise error creation function
  *
- * 这是 createError 的别名，提供更短的函数名。
+ * This is an alias for createError, providing a shorter function name.
  *
- * @param message - 错误消息
- * @param cause - 因果错误，用于构建错误链
- * @param captureStackTrace - 控制是否捕获堆栈跟踪（默认为 true）
- * @returns UnError 实例
+ * @param message - Error message
+ * @param cause - Causal error, used to build error chains
+ * @param captureStackTrace - Controls whether to capture stack trace (default is true)
+ * @returns UnError instance
  *
  * @example
  * ```typescript

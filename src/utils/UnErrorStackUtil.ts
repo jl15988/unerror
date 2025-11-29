@@ -1,15 +1,15 @@
 import {StackFrame} from "../core/types";
 
 /**
- * UnError 错误栈工具
+ * UnError stack trace utility
  */
 export class UnErrorStackUtil {
 
   /**
-   * 从字符串解析堆栈跟踪
+   * Parse stack trace from string
    *
-   * @param stack - 堆栈跟踪字符串
-   * @returns 堆栈帧数组
+   * @param stack - Stack trace string
+   * @returns Stack frame array
    */
   public static parseStackFromString(stack: string | undefined): StackFrame[] {
     if (!stack) {
@@ -33,10 +33,10 @@ export class UnErrorStackUtil {
   }
 
   /**
-   * 解析单个堆栈帧
+   * Parse a single stack frame
    *
-   * @param line - 堆栈帧字符串
-   * @returns 解析后的堆栈帧信息
+   * @param line - Stack frame string
+   * @returns Parsed stack frame information
    */
   public static parseStackFrame(line: string): StackFrame | null {
     const nodeMatch = line.match(/at\s+(?:(.+?)\s+\()?(.+?):(\d+):(\d+)\)?/);
