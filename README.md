@@ -429,6 +429,7 @@ npm run example examples/03-serialization.ts
 npm run example examples/04-formatting.ts
 npm run example examples/05-stack-parsing.ts
 npm run example examples/06-real-world.ts
+npm run example examples/07-custom-error-classes.ts
 ```
 
 示例包括：
@@ -438,6 +439,7 @@ npm run example examples/06-real-world.ts
 - **04-formatting.ts** - 格式化输出
 - **05-stack-parsing.ts** - 堆栈跟踪解析
 - **06-real-world.ts** - 真实场景应用
+- **07-custom-error-classes.ts** - 自定义错误类
 
 查看 [examples/README.md](./examples/README.md) 了解更多详情。
 

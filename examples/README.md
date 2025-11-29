@@ -85,6 +85,20 @@ npx tsx examples/05-stack-parsing.ts
 npx tsx examples/06-real-world.ts
 ```
 
+### 07-custom-error-classes.ts
+自定义错误类示例，包括：
+- ValidationError - 表单验证错误
+- DatabaseError - 数据库错误
+- HttpError - HTTP 请求错误
+- 错误链中使用自定义错误
+- 实际应用场景（用户注册、API 调用）
+- 序列化和传输
+- 最佳实践总结
+
+```bash
+npx tsx examples/07-custom-error-classes.ts
+```
+
 ## 一次运行所有示例
 
 ```bash
@@ -93,13 +107,20 @@ npx tsx examples/02-error-chain.ts && \
 npx tsx examples/03-serialization.ts && \
 npx tsx examples/04-formatting.ts && \
 npx tsx examples/05-stack-parsing.ts && \
-npx tsx examples/06-real-world.ts
+npx tsx examples/06-real-world.ts && \
+npx tsx examples/07-custom-error-classes.ts
 ```
 
 或者在 Windows PowerShell 中：
 
 ```powershell
-npx tsx examples/01-basic-usage.ts; npx tsx examples/02-error-chain.ts; npx tsx examples/03-serialization.ts; npx tsx examples/04-formatting.ts; npx tsx examples/05-stack-parsing.ts; npx tsx examples/06-real-world.ts
+npx tsx examples/01-basic-usage.ts; npx tsx examples/02-error-chain.ts; npx tsx examples/03-serialization.ts; npx tsx examples/04-formatting.ts; npx tsx examples/05-stack-parsing.ts; npx tsx examples/06-real-world.ts; npx tsx examples/07-custom-error-classes.ts
+```
+
+或者使用 npm 脚本：
+
+```bash
+npm run examples
 ```
 
 ## 注意事项
