@@ -247,6 +247,27 @@ interface StackFrame {
 }
 ```
 
+##### `print(options?: FormatOptions): this`
+
+Quickly print the error stack to console for debugging.
+
+**Note:** UnError instances can also be printed directly via `console.log()`, `console.error()`, etc., which automatically call the `toString()` method to display error information.
+
+```typescript
+// Basic usage
+const error = new UnError('Operation failed', cause);
+error.print();
+
+// Custom options
+error.print({ includeStack: false });
+
+// Chaining
+throw new UnError('Failed').print();
+
+// Can also use console methods directly
+console.error(error); // Automatically displays error info
+```
+
 #### Static Methods
 
 ##### `UnError.fromJSON(data: SerializedError): UnError`
@@ -368,6 +389,37 @@ function analyzeError(error: Error | UnError) {
 }
 ```
 
+### 5. Quick Debugging
+
+```typescript
+import { UnError } from 'unerror';
+
+function processData(data: any) {
+  try {
+    // Some processing logic
+    if (!data.id) {
+      throw new UnError('Invalid data: missing id').print();
+    }
+    // More processing...
+  } catch (err) {
+    // Quickly print error chain for debugging
+    if (UnError.isUnError(err)) {
+      err.print({ includeStack: true });
+    }
+    throw err;
+  }
+}
+
+// Quick error viewing in development
+const error = new UnError('Database connection failed', originalError);
+error.print(); // Immediately print to console
+
+// Also supports direct printing via console methods
+console.log(error);    // Automatically calls toString()
+console.error(error);  // Recommended for error output
+console.dir(error);    // View object structure
+```
+
 ## TypeScript Support
 
 unerror is written in TypeScript and provides complete type definitions:
@@ -430,6 +482,7 @@ npm run example examples/04-formatting.ts
 npm run example examples/05-stack-parsing.ts
 npm run example examples/06-real-world.ts
 npm run example examples/07-custom-error-classes.ts
+npm run example examples/08-print-method.ts
 ```
 
 Examples include:
@@ -440,6 +493,7 @@ Examples include:
 - **05-stack-parsing.ts** - Stack trace parsing
 - **06-real-world.ts** - Real-world scenarios
 - **07-custom-error-classes.ts** - Custom error classes
+- **08-print-method.ts** - Print error stack
 
 See [examples/README.md](./examples/README.md) for more details.
 

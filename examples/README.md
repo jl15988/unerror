@@ -99,6 +99,20 @@ npx tsx examples/06-real-world.ts
 npx tsx examples/07-custom-error-classes.ts
 ```
 
+### 08-print-method.ts
+打印错误栈示例，包括：
+- 基本打印
+- 打印错误链
+- 自定义格式选项
+- 链式调用
+- 调试中使用
+- 复杂错误链打印
+- 直接通过 console 方法打印
+
+```bash
+npx tsx examples/08-print-method.ts
+```
+
 ## 一次运行所有示例
 
 ```bash
@@ -108,13 +122,14 @@ npx tsx examples/03-serialization.ts && \
 npx tsx examples/04-formatting.ts && \
 npx tsx examples/05-stack-parsing.ts && \
 npx tsx examples/06-real-world.ts && \
-npx tsx examples/07-custom-error-classes.ts
+npx tsx examples/07-custom-error-classes.ts && \
+npx tsx examples/08-print-method.ts
 ```
 
 或者在 Windows PowerShell 中：
 
 ```powershell
-npx tsx examples/01-basic-usage.ts; npx tsx examples/02-error-chain.ts; npx tsx examples/03-serialization.ts; npx tsx examples/04-formatting.ts; npx tsx examples/05-stack-parsing.ts; npx tsx examples/06-real-world.ts; npx tsx examples/07-custom-error-classes.ts
+npx tsx examples/01-basic-usage.ts; npx tsx examples/02-error-chain.ts; npx tsx examples/03-serialization.ts; npx tsx examples/04-formatting.ts; npx tsx examples/05-stack-parsing.ts; npx tsx examples/06-real-world.ts; npx tsx examples/07-custom-error-classes.ts; npx tsx examples/08-print-method.ts
 ```
 
 或者使用 npm 脚本：

@@ -381,4 +381,29 @@ export class UnError extends Error {
     return UnErrorStackUtil.parseStackFromString(this.stack);
   }
 
+  /**
+   * Print the error stack to console
+   *
+   * Quickly prints the formatted error chain to the console for debugging purposes.
+   *
+   * @param options - Formatting options
+   * @returns The error instance itself (for chaining)
+   *
+   * @example
+   * ```typescript
+   * const error = new UnError('Operation failed', cause);
+   * error.print(); // Prints formatted error chain to console
+   *
+   * // With custom options
+   * error.print({ includeStack: false });
+   *
+   * // Chaining
+   * throw new UnError('Failed').print();
+   * ```
+   */
+  print(options?: FormatOptions): this {
+    console.error(this.formatChain(options));
+    return this;
+  }
+
 }

@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { UnError } from '../../src';
 
 describe('UnError', () => {
@@ -294,6 +294,96 @@ describe('UnError', () => {
       const cloned = error.clone();
 
       expect(cloned.cause).toBe(cause);
+    });
+  });
+
+  describe('print', () => {
+    it('应该打印错误到控制台', () => {
+      const error = new UnError('Test error');
+      const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+      error.print();
+
+      expect(consoleErrorSpy).toHaveBeenCalledTimes(1);
+      expect(consoleErrorSpy).toHaveBeenCalledWith(expect.stringContaining('Test error'));
+
+      consoleErrorSpy.mockRestore();
+    });
+
+    it('应该支持通过 console.log 直接打印', () => {
+      const error = new UnError('Test error');
+      const consoleLogSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+
+      console.log(error);
+
+      expect(consoleLogSpy).toHaveBeenCalledTimes(1);
+      expect(consoleLogSpy).toHaveBeenCalledWith(error);
+
+      consoleLogSpy.mockRestore();
+    });
+
+    it('应该支持通过 console.error 直接打印', () => {
+      const error = new UnError('Test error');
+      const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+      console.error(error);
+
+      expect(consoleErrorSpy).toHaveBeenCalledTimes(1);
+      expect(consoleErrorSpy).toHaveBeenCalledWith(error);
+
+      consoleErrorSpy.mockRestore();
+    });
+
+    it('应该返回错误实例本身以支持链式调用', () => {
+      const error = new UnError('Test error');
+      const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+      const result = error.print();
+
+      expect(result).toBe(error);
+
+      consoleErrorSpy.mockRestore();
+    });
+
+    it('应该打印完整的错误链', () => {
+      const cause = new UnError('Original error');
+      const error = new UnError('Test error', cause);
+      const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+      error.print();
+
+      expect(consoleErrorSpy).toHaveBeenCalledTimes(1);
+      const output = consoleErrorSpy.mock.calls[0]![0];
+      expect(output).toContain('Test error');
+      expect(output).toContain('Original error');
+
+      consoleErrorSpy.mockRestore();
+    });
+
+    it('应该支持自定义格式选项', () => {
+      const error = new UnError('Test error');
+      const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+      error.print({ includeStack: false, indent: 4 });
+
+      expect(consoleErrorSpy).toHaveBeenCalledTimes(1);
+
+      consoleErrorSpy.mockRestore();
+    });
+
+    it('应该在抛出错误前打印', () => {
+      const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+      try {
+        throw new UnError('Test error').print();
+      } catch (err) {
+        expect(UnError.isUnError(err)).toBe(true);
+        expect((err as UnError).message).toBe('Test error');
+      }
+
+      expect(consoleErrorSpy).toHaveBeenCalledTimes(1);
+
+      consoleErrorSpy.mockRestore();
     });
   });
 });

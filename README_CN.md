@@ -247,6 +247,27 @@ interface StackFrame {
 }
 ```
 
+##### `print(options?: FormatOptions): this`
+
+快速打印错误栈到控制台，用于调试。
+
+**注意：** UnError 实例也可以直接通过 `console.log()`、`console.error()` 等方法打印，会自动调用 `toString()` 方法显示错误信息。
+
+```typescript
+// 基本用法
+const error = new UnError('Operation failed', cause);
+error.print();
+
+// 自定义选项
+error.print({ includeStack: false });
+
+// 链式调用
+throw new UnError('Failed').print();
+
+// 也可以直接使用 console 方法
+console.error(error); // 自动显示错误信息
+```
+
 #### 静态方法
 
 ##### `UnError.fromJSON(data: SerializedError): UnError`
@@ -368,6 +389,37 @@ function analyzeError(error: Error | UnError) {
 }
 ```
 
+### 5. 快速调试
+
+```typescript
+import { UnError } from 'unerror';
+
+function processData(data: any) {
+  try {
+    // 某些处理逻辑
+    if (!data.id) {
+      throw new UnError('Invalid data: missing id').print();
+    }
+    // 更多处理...
+  } catch (err) {
+    // 快速打印错误链进行调试
+    if (UnError.isUnError(err)) {
+      err.print({ includeStack: true });
+    }
+    throw err;
+  }
+}
+
+// 开发环境中快速查看错误
+const error = new UnError('Database connection failed', originalError);
+error.print(); // 立即打印到控制台
+
+// 也支持直接通过 console 方法打印
+console.log(error);    // 自动调用 toString()
+console.error(error);  // 推荐用于错误输出
+console.dir(error);    // 查看对象结构
+```
+
 ## TypeScript 支持
 
 unerror 使用 TypeScript 编写，提供完整的类型定义：
@@ -430,6 +482,7 @@ npm run example examples/04-formatting.ts
 npm run example examples/05-stack-parsing.ts
 npm run example examples/06-real-world.ts
 npm run example examples/07-custom-error-classes.ts
+npm run example examples/08-print-method.ts
 ```
 
 示例包括：
@@ -440,6 +493,7 @@ npm run example examples/07-custom-error-classes.ts
 - **05-stack-parsing.ts** - 堆栈跟踪解析
 - **06-real-world.ts** - 真实场景应用
 - **07-custom-error-classes.ts** - 自定义错误类
+- **08-print-method.ts** - 打印错误栈
 
 查看 [examples/README.md](./examples/README.md) 了解更多详情。
 
