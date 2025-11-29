@@ -36,6 +36,7 @@ export interface SerializedError {
  * @property includeCause - Whether to include causal error (default is true)
  * @property indent - Number of spaces for indentation (default is 2)
  * @property colors - Whether to use colors (default is false)
+ * @property cleanStack - Options for cleaning stack traces (optional)
  *
  * @example
  * ```typescript
@@ -43,7 +44,11 @@ export interface SerializedError {
  *   includeStack: true,
  *   includeCause: true,
  *   indent: 2,
- *   colors: false
+ *   colors: false,
+ *   cleanStack: {
+ *     removeNodeInternals: true,
+ *     removeNodeModules: true
+ *   }
  * };
  * ```
  */
@@ -52,6 +57,7 @@ export interface FormatOptions {
   includeCause?: boolean;
   indent?: number;
   colors?: boolean;
+  cleanStack?: CleanStackOptions;
 }
 
 /**
@@ -69,4 +75,28 @@ export interface StackFrame {
   lineNumber?: number;
   columnNumber?: number;
   raw: string;
+}
+
+/**
+ * Stack trace cleaning options
+ *
+ * Options for controlling which stack frames to remove when cleaning stack traces.
+ *
+ * @property removeNodeInternals - Whether to remove Node.js internal modules (default is false)
+ * @property removeNodeModules - Whether to remove node_modules frames (default is false)
+ * @property removeAnonymous - Whether to remove anonymous function frames (default is false)
+ *
+ * @example
+ * ```typescript
+ * const options: CleanStackOptions = {
+ *   removeNodeInternals: true,
+ *   removeNodeModules: true,
+ *   removeAnonymous: false
+ * };
+ * ```
+ */
+export interface CleanStackOptions {
+  removeNodeInternals?: boolean;
+  removeNodeModules?: boolean;
+  removeAnonymous?: boolean;
 }

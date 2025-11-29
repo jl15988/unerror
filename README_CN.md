@@ -185,6 +185,16 @@ const formatted = error.format({
   indent: 2
 });
 console.log(formatted);
+
+// 使用堆栈清理
+const cleanFormatted = error.format({
+  includeStack: true,
+  cleanStack: {
+    removeNodeInternals: true,
+    removeNodeModules: true
+  }
+});
+console.log(cleanFormatted);
 ```
 
 **FormatOptions：**
@@ -193,6 +203,10 @@ console.log(formatted);
 - `includeCause?: boolean` - 是否包含因果错误（默认 true）
 - `indent?: number` - 缩进空格数（默认 2）
 - `colors?: boolean` - 是否使用颜色（默认 false）
+- `cleanStack?: CleanStackOptions` - 堆栈清理选项（可选）
+  - `removeNodeInternals?: boolean` - 移除 Node.js 内部模块
+  - `removeNodeModules?: boolean` - 移除 node_modules 帧
+  - `removeAnonymous?: boolean` - 移除匿名函数帧
 
 ##### `formatChain(options?: FormatOptions): string`
 
@@ -204,6 +218,17 @@ const formatted = error.formatChain({
   indent: 2
 });
 console.log(formatted);
+
+// 使用堆栈清理
+const cleanFormatted = error.formatChain({
+  includeStack: true,
+  cleanStack: {
+    removeNodeInternals: true,
+    removeNodeModules: true,
+    removeAnonymous: false
+  }
+});
+console.log(cleanFormatted);
 ```
 
 ##### `withCause(cause: Error | UnError): UnError`

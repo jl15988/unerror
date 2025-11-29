@@ -185,6 +185,16 @@ const formatted = error.format({
   indent: 2
 });
 console.log(formatted);
+
+// With stack cleaning
+const cleanFormatted = error.format({
+  includeStack: true,
+  cleanStack: {
+    removeNodeInternals: true,
+    removeNodeModules: true
+  }
+});
+console.log(cleanFormatted);
 ```
 
 **FormatOptions:**
@@ -193,6 +203,10 @@ console.log(formatted);
 - `includeCause?: boolean` - Whether to include causal error (default true)
 - `indent?: number` - Number of spaces for indentation (default 2)
 - `colors?: boolean` - Whether to use colors (default false)
+- `cleanStack?: CleanStackOptions` - Options for cleaning stack traces (optional)
+  - `removeNodeInternals?: boolean` - Remove Node.js internal modules
+  - `removeNodeModules?: boolean` - Remove node_modules frames
+  - `removeAnonymous?: boolean` - Remove anonymous function frames
 
 ##### `formatChain(options?: FormatOptions): string`
 
@@ -204,6 +218,17 @@ const formatted = error.formatChain({
   indent: 2
 });
 console.log(formatted);
+
+// With stack cleaning
+const cleanFormatted = error.formatChain({
+  includeStack: true,
+  cleanStack: {
+    removeNodeInternals: true,
+    removeNodeModules: true,
+    removeAnonymous: false
+  }
+});
+console.log(cleanFormatted);
 ```
 
 ##### `withCause(cause: Error | UnError): UnError`

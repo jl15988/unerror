@@ -386,4 +386,131 @@ describe('UnError', () => {
       consoleErrorSpy.mockRestore();
     });
   });
+
+  describe('format with cleanStack', () => {
+    it('应该在格式化时清理堆栈', () => {
+      const error = new UnError('Test error');
+      const formatted = error.format({
+        includeStack: true,
+        cleanStack: {
+          removeNodeInternals: true
+        }
+      });
+
+      expect(formatted).toContain('Test error');
+      expect(formatted).toContain('Stack:');
+      // Node.js 内部模块应该被移除
+      expect(formatted).not.toContain('node:internal');
+    });
+
+    it('应该支持移除 node_modules', () => {
+      const error = new UnError('Test error');
+      const formatted = error.format({
+        includeStack: true,
+        cleanStack: {
+          removeNodeModules: true
+        }
+      });
+
+      expect(formatted).toContain('Test error');
+      // node_modules 应该被移除
+      expect(formatted).not.toContain('node_modules');
+    });
+
+    it('应该支持移除匿名函数', () => {
+      const error = new UnError('Test error');
+      const formatted = error.format({
+        includeStack: true,
+        cleanStack: {
+          removeAnonymous: true
+        }
+      });
+
+      expect(formatted).toContain('Test error');
+      // 匿名函数应该被移除
+      expect(formatted).not.toContain('<anonymous>');
+    });
+
+    it('应该支持组合多个清理选项', () => {
+      const error = new UnError('Test error');
+      const formatted = error.format({
+        includeStack: true,
+        cleanStack: {
+          removeNodeInternals: true,
+          removeNodeModules: true,
+          removeAnonymous: true
+        }
+      });
+
+      expect(formatted).toContain('Test error');
+      expect(formatted).not.toContain('node:internal');
+      expect(formatted).not.toContain('node_modules');
+      expect(formatted).not.toContain('<anonymous>');
+    });
+
+    it('应该在没有 cleanStack 选项时保留原始堆栈', () => {
+      const error = new UnError('Test error');
+      const formatted = error.format({
+        includeStack: true
+      });
+
+      expect(formatted).toContain('Test error');
+      expect(formatted).toContain('Stack:');
+    });
+  });
+
+  describe('formatChain with cleanStack', () => {
+    it('应该在格式化错误链时清理堆栈', () => {
+      const cause = new Error('Original error');
+      const error = new UnError('Test error', cause);
+      const formatted = error.formatChain({
+        includeStack: true,
+        cleanStack: {
+          removeNodeInternals: true
+        }
+      });
+
+      expect(formatted).toContain('Test error');
+      expect(formatted).toContain('Original error');
+      expect(formatted).not.toContain('node:internal');
+    });
+
+    it('应该在错误链中的所有错误上应用清理', () => {
+      const error3 = new Error('Level 3');
+      const error2 = new UnError('Level 2', error3);
+      const error1 = new UnError('Level 1', error2);
+      const formatted = error1.formatChain({
+        includeStack: true,
+        cleanStack: {
+          removeNodeInternals: true,
+          removeNodeModules: true
+        }
+      });
+
+      expect(formatted).toContain('Level 1');
+      expect(formatted).toContain('Level 2');
+      expect(formatted).toContain('Level 3');
+      expect(formatted).not.toContain('node:internal');
+      expect(formatted).not.toContain('node_modules');
+    });
+
+    it('应该支持在格式化链时组合清理选项', () => {
+      const cause = new Error('Database error');
+      const error = new UnError('Service error', cause);
+      const formatted = error.formatChain({
+        includeStack: true,
+        cleanStack: {
+          removeNodeInternals: true,
+          removeNodeModules: true,
+          removeAnonymous: true
+        }
+      });
+
+      expect(formatted).toContain('Service error');
+      expect(formatted).toContain('Database error');
+      expect(formatted).not.toContain('node:internal');
+      expect(formatted).not.toContain('node_modules');
+      expect(formatted).not.toContain('<anonymous>');
+    });
+  });
 });

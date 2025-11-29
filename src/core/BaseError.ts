@@ -159,6 +159,14 @@ export class UnError extends Error {
    *   indent: 2
    * });
    * console.log(formatted);
+   *
+   * // With stack cleaning
+   * const cleanFormatted = error.format({
+   *   includeStack: true,
+   *   cleanStack: {
+   *     removeNodeInternals: true
+   *   }
+   * });
    * ```
    */
   format(options?: FormatOptions): string {
@@ -166,7 +174,8 @@ export class UnError extends Error {
       includeStack: options?.includeStack ?? true,
       includeCause: options?.includeCause ?? true,
       indent: options?.indent ?? 2,
-      colors: options?.colors ?? false
+      colors: options?.colors ?? false,
+      cleanStack: options?.cleanStack
     };
 
     const lines: string[] = [];
@@ -178,7 +187,14 @@ export class UnError extends Error {
     // 堆栈跟踪
     if (opts.includeStack && this.stack !== undefined) {
       lines.push(`${indentStr}Stack:`);
-      const stackLines = this.stack.split('\n').slice(1); // 跳过第一行（错误消息）
+
+      // 清理堆栈（如果配置了清理选项）
+      let stack = this.stack;
+      if (opts.cleanStack) {
+        stack = UnErrorStackUtil.cleanStackTrace(stack, opts.cleanStack) ?? stack;
+      }
+
+      const stackLines = stack.split('\n').slice(1); // 跳过第一行（错误消息）
       stackLines.forEach(line => {
         lines.push(`${indentStr}${indentStr}${line.trim()}`);
       });
@@ -312,6 +328,15 @@ export class UnError extends Error {
    *   includeStack: false
    * });
    * console.log(formatted);
+   *
+   * // With stack cleaning
+   * const cleanFormatted = error.formatChain({
+   *   includeStack: true,
+   *   cleanStack: {
+   *     removeNodeInternals: true,
+   *     removeNodeModules: true
+   *   }
+   * });
    * ```
    */
   formatChain(options?: FormatOptions): string {
@@ -319,7 +344,8 @@ export class UnError extends Error {
       includeStack: options?.includeStack ?? true,
       includeCause: options?.includeCause ?? true,
       indent: options?.indent ?? 2,
-      colors: options?.colors ?? false
+      colors: options?.colors ?? false,
+      cleanStack: options?.cleanStack
     };
 
     const lines: string[] = [];
@@ -343,7 +369,13 @@ export class UnError extends Error {
       } else {
         lines.push(`${prefix}${current.name}: ${current.message}`);
         if (opts.includeStack && current.stack !== undefined) {
-          const stackLines = current.stack.split('\n').slice(1);
+          // 清理堆栈（如果配置了清理选项）
+          let stack = current.stack;
+          if (opts.cleanStack) {
+            stack = UnErrorStackUtil.cleanStackTrace(stack, opts.cleanStack) ?? stack;
+          }
+
+          const stackLines = stack.split('\n').slice(1);
           stackLines.forEach(line => {
             lines.push(`${indentStr}    ${line.trim()}`);
           });

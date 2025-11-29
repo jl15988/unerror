@@ -57,3 +57,64 @@ const level2 = new UnError('Initialization failed', level3);
 const level1 = new UnError('Application startup failed', level2);
 console.log(level1.formatChain({ includeStack: false }));
 console.log();
+
+// 9. 清理堆栈 - 移除 Node.js 内部模块
+console.log('9. 清理堆栈 - 移除 Node.js 内部模块:');
+const errorWithStack = new UnError('Operation failed');
+console.log(errorWithStack.format({
+  includeStack: true,
+  cleanStack: {
+    removeNodeInternals: true
+  }
+}));
+console.log();
+
+// 10. 清理堆栈 - 移除 node_modules
+console.log('10. 清理堆栈 - 移除 node_modules:');
+console.log(errorWithStack.format({
+  includeStack: true,
+  cleanStack: {
+    removeNodeInternals: true,
+    removeNodeModules: true
+  }
+}));
+console.log();
+
+// 11. 清理堆栈 - 移除匿名函数
+console.log('11. 清理堆栈 - 移除匿名函数:');
+console.log(errorWithStack.format({
+  includeStack: true,
+  cleanStack: {
+    removeNodeInternals: true,
+    removeAnonymous: true
+  }
+}));
+console.log();
+
+// 12. 格式化错误链并清理堆栈
+console.log('12. 格式化错误链并清理堆栈:');
+const cleanError3 = new Error('Database error');
+const cleanError2 = new UnError('Query failed', cleanError3);
+const cleanError1 = new UnError('Service error', cleanError2);
+console.log(cleanError1.formatChain({
+  includeStack: true,
+  cleanStack: {
+    removeNodeInternals: true,
+    removeNodeModules: true
+  }
+}));
+console.log();
+
+// 13. 组合所有清理选项
+console.log('13. 组合所有清理选项:');
+console.log(cleanError1.formatChain({
+  includeStack: true,
+  cleanStack: {
+    removeNodeInternals: true,
+    removeNodeModules: true,
+    removeAnonymous: true
+  }
+}));
+console.log();
+
+console.log('=== 示例完成 ===');
